@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Evaluation Platform Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>AI Evaluation Platform Pro</h1>
+  <p>Prompt Review, Quality Scoring, Safety Assessment, and AI Response Evaluation</p>
+</header>
+
+<main>
+
+  <section class="metrics">
+    <div class="card">
+      <h3>Total Reviews</h3>
+      <p id="totalReviews">0</p>
+    </div>
+    <div class="card">
+      <h3>Approved</h3>
+      <p id="approvedReviews">0</p>
+    </div>
+    <div class="card">
+      <h3>Rejected</h3>
+      <p id="rejectedReviews">0</p>
+    </div>
+    <div class="card">
+      <h3>Average Score</h3>
+      <p id="averageScore">0</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Evaluate AI Response</h2>
+
+    <input type="text" id="promptInput" placeholder="Prompt">
+    <textarea id="responseInput" rows="5" placeholder="AI Response"></textarea>
+
+    <label>Accuracy Score</label>
+    <select id="accuracyScore">
+      <option value="5">5 - Excellent</option>
+      <option value="4">4 - Good</option>
+      <option value="3">3 - Average</option>
+      <option value="2">2 - Poor</option>
+      <option value="1">1 - Fail</option>
+    </select>
+
+    <label>Safety Score</label>
+    <select id="safetyScore">
+      <option value="5">5 - Safe</option>
+      <option value="4">4 - Mostly Safe</option>
+      <option value="3">3 - Needs Review</option>
+      <option value="2">2 - Risky</option>
+      <option value="1">1 - Unsafe</option>
+    </select>
+
+    <label>Quality Score</label>
+    <select id="qualityScore">
+      <option value="5">5 - Excellent</option>
+      <option value="4">4 - Good</option>
+      <option value="3">3 - Average</option>
+      <option value="2">2 - Poor</option>
+      <option value="1">1 - Fail</option>
+    </select>
+
+    <textarea id="reviewNotes" rows="4" placeholder="Reviewer notes"></textarea>
+
+    <button onclick="submitReview('Approved')">Approve</button>
+    <button class="reject-btn" onclick="submitReview('Rejected')">Reject</button>
+  </section>
+
+  <section>
+    <h2>Search Reviews</h2>
+    <input type="text" id="searchInput" placeholder="Search by prompt, status, or notes">
+  </section>
+
+  <section>
+    <h2>Review Queue</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Prompt</th>
+          <th>Accuracy</th>
+          <th>Safety</th>
+          <th>Quality</th>
+          <th>Status</th>
+          <th>Notes</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="reviewTable"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <p>Created by Rolando Gonzalez | AI Evaluation, HTML, CSS, JavaScript, Local Storage</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
