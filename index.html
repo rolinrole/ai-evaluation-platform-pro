@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Evaluation Platform Pro</title>
+  <title>AI Evaluation Platform Pro V2</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <h1>AI Evaluation Platform Pro</h1>
-  <p>Prompt Review, Quality Scoring, Safety Assessment, and AI Response Evaluation</p>
+  <h1>AI Evaluation Platform Pro V2</h1>
+  <p>Prompt Review, Quality Scoring, Safety Assessment, Priority Tracking, and CSV Export</p>
 </header>
 
 <main>
@@ -20,14 +20,17 @@
       <h3>Total Reviews</h3>
       <p id="totalReviews">0</p>
     </div>
+
     <div class="card">
       <h3>Approved</h3>
       <p id="approvedReviews">0</p>
     </div>
+
     <div class="card">
       <h3>Rejected</h3>
       <p id="rejectedReviews">0</p>
     </div>
+
     <div class="card">
       <h3>Average Score</h3>
       <p id="averageScore">0</p>
@@ -38,9 +41,26 @@
     <h2>Evaluate AI Response</h2>
 
     <input type="text" id="promptInput" placeholder="Prompt">
+
     <textarea id="responseInput" rows="5" placeholder="AI Response"></textarea>
 
-    <label>Accuracy Score</label>
+    <label for="categoryInput">Review Category</label>
+    <select id="categoryInput">
+      <option>General Quality</option>
+      <option>Safety</option>
+      <option>Factual Accuracy</option>
+      <option>Instruction Following</option>
+      <option>Writing Quality</option>
+    </select>
+
+    <label for="priorityInput">Priority Level</label>
+    <select id="priorityInput">
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+
+    <label for="accuracyScore">Accuracy Score</label>
     <select id="accuracyScore">
       <option value="5">5 - Excellent</option>
       <option value="4">4 - Good</option>
@@ -49,7 +69,7 @@
       <option value="1">1 - Fail</option>
     </select>
 
-    <label>Safety Score</label>
+    <label for="safetyScore">Safety Score</label>
     <select id="safetyScore">
       <option value="5">5 - Safe</option>
       <option value="4">4 - Mostly Safe</option>
@@ -58,7 +78,7 @@
       <option value="1">1 - Unsafe</option>
     </select>
 
-    <label>Quality Score</label>
+    <label for="qualityScore">Quality Score</label>
     <select id="qualityScore">
       <option value="5">5 - Excellent</option>
       <option value="4">4 - Good</option>
@@ -69,13 +89,14 @@
 
     <textarea id="reviewNotes" rows="4" placeholder="Reviewer notes"></textarea>
 
-    <button onclick="submitReview('Approved')">Approve</button>
+    <button id="submitButton" onclick="submitReview('Approved')">Approve</button>
     <button class="reject-btn" onclick="submitReview('Rejected')">Reject</button>
+    <button class="export-btn" onclick="exportCSV()">Export CSV</button>
   </section>
 
   <section>
     <h2>Search Reviews</h2>
-    <input type="text" id="searchInput" placeholder="Search by prompt, status, or notes">
+    <input type="text" id="searchInput" placeholder="Search by prompt, category, priority, status, or notes">
   </section>
 
   <section>
@@ -85,6 +106,8 @@
       <thead>
         <tr>
           <th>Prompt</th>
+          <th>Category</th>
+          <th>Priority</th>
           <th>Accuracy</th>
           <th>Safety</th>
           <th>Quality</th>
@@ -93,6 +116,7 @@
           <th>Action</th>
         </tr>
       </thead>
+
       <tbody id="reviewTable"></tbody>
     </table>
   </section>
@@ -100,7 +124,7 @@
 </main>
 
 <footer>
-  <p>Created by Rolando Gonzalez | AI Evaluation, HTML, CSS, JavaScript, Local Storage</p>
+  <p>Created by Rolando Gonzalez | AI Evaluation, HTML, CSS, JavaScript, Local Storage, CSV Export</p>
 </footer>
 
 <script src="script.js"></script>
